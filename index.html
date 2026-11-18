@@ -3516,7 +3516,7 @@
       fwCtx.fillRect(0, 0, fwCanvas.width, fwCanvas.height);
       fwCtx.globalCompositeOperation = "lighter";
 
-      if (Math.random() < (finaleIntensity ? 0.14 : 0.035)) {
+      if (finaleIntensity && Math.random() < 0.14) {
         launchRocket();
       }
 
@@ -3591,6 +3591,7 @@
     }
 
     function runFinaleSequence(withSound = false) {
+      finaleStage.classList.add("launched");
       if (withSound) {
         playFireworkSound();
       }
@@ -3638,18 +3639,6 @@
         btnFinaleFullscreen.textContent = "⛶ FULL MÀN HÌNH PHÁO HOA";
       }
     });
-
-    const finaleObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            runFinaleSequence(false);
-          }
-        });
-      },
-      { threshold: 0.45 }
-    );
-    finaleObserver.observe(document.getElementById("finale"));
   </script>
 </body>
 </html>
