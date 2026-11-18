@@ -46,6 +46,8 @@
       color: var(--text-main);
       font-family: var(--font-body);
       overflow-x: hidden;
+      width: 100%;
+      -webkit-text-size-adjust: 100%;
     }
 
     body {
@@ -57,6 +59,13 @@
         linear-gradient(180deg, #04040e 0%, #090b24 50%, #050513 100%);
       position: relative;
       overflow-x: hidden;
+      width: 100%;
+      max-width: 100%;
+      touch-action: pan-y;
+    }
+
+    img, video, canvas, svg {
+      max-width: 100%;
     }
 
     ::selection {
@@ -437,6 +446,12 @@
       border: 2px solid var(--cyan);
       animation: spinDisc 6s linear infinite;
       flex-shrink: 0;
+      transition: filter 0.3s ease;
+    }
+
+    .music-hud.paused .music-disc {
+      animation-play-state: paused;
+      filter: grayscale(0.7) opacity(0.75);
     }
 
     @keyframes spinDisc {
@@ -1911,7 +1926,9 @@
       font-size: 0.92rem;
     }
 
-    /* Responsive adjustments */
+    /* ==========================================
+       RESPONSIVE ADJUSTMENTS & MOBILE OPTIMIZATIONS
+       ========================================== */
     @media (max-width: 1200px) {
       .voting-grid {
         grid-template-columns: repeat(2, 1fr);
@@ -1937,203 +1954,395 @@
       }
 
       .hud-nav {
-        display: none;
+        display: none !important;
+      }
+    }
+
+    /* Mobile Bottom Quick Navigation Bar */
+    .mobile-bottom-nav {
+      display: none;
+    }
+    .btn-back-to-top {
+      display: none;
+    }
+
+    @media (max-width: 768px) {
+      .mobile-bottom-nav {
+        position: fixed;
+        bottom: 10px;
+        left: 10px;
+        right: 10px;
+        margin: 0 auto;
+        max-width: 420px;
+        height: 52px;
+        background: rgba(8, 11, 32, 0.94);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid rgba(0, 242, 254, 0.45);
+        border-radius: 999px;
+        display: flex;
+        align-items: center;
+        justify-content: space-around;
+        padding: 0 6px;
+        z-index: 95;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7), 0 0 20px rgba(0, 242, 254, 0.25);
+      }
+
+      .mob-nav-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+        color: #94a3b8;
+        padding: 4px 6px;
+        border-radius: 999px;
+        transition: all 0.2s ease;
+        flex: 1;
+        text-align: center;
+      }
+
+      .mob-nav-icon {
+        font-size: 1.1rem;
+        line-height: 1;
+      }
+
+      .mob-nav-label {
+        font-family: var(--font-display);
+        font-size: 0.6rem;
+        font-weight: 700;
+        letter-spacing: 0.3px;
+        margin-top: 2px;
+        white-space: nowrap;
+      }
+
+      .mob-nav-item.active,
+      .mob-nav-item:active {
+        color: var(--cyan);
+        background: rgba(0, 242, 254, 0.14);
+      }
+
+      .btn-back-to-top {
+        position: fixed;
+        bottom: 70px;
+        right: 14px;
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        background: rgba(14, 18, 48, 0.92);
+        border: 1px solid var(--cyan);
+        color: var(--cyan);
+        font-size: 1.1rem;
+        font-weight: 900;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        z-index: 90;
+        box-shadow: 0 0 15px rgba(0, 242, 254, 0.4);
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(10px);
+        transition: all 0.25s ease;
+      }
+
+      .btn-back-to-top.show {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+      }
+
+      footer {
+        padding-bottom: 84px !important;
       }
     }
 
     @media (max-width: 640px) {
-      /* Fix Boot Overlay trên màn hình điện thoại (Zalo / Safari / Chrome Mobile) */
+      /* Fix triệt để chống tràn ngang */
+      html, body {
+        overflow-x: hidden !important;
+        width: 100% !important;
+        max-width: 100% !important;
+      }
+
+      /* Fix Boot Overlay */
       #bootOverlay {
-        padding: 12px;
+        padding: 10px;
         overflow-y: auto;
         -webkit-overflow-scrolling: touch;
       }
 
       .boot-frame {
-        padding: 18px 14px;
-        border-radius: 20px;
-        max-height: calc(100dvh - 24px);
+        padding: 16px 12px;
+        border-radius: 18px;
+        max-height: calc(100dvh - 20px);
         overflow-y: auto;
       }
 
       .boot-logos {
-        gap: 14px;
-        margin-bottom: 10px;
+        gap: 12px;
+        margin-bottom: 8px;
       }
 
       .boot-logo-wrap {
-        width: 54px;
-        height: 54px;
+        width: 50px;
+        height: 50px;
       }
 
       .boot-badge {
-        font-size: 0.72rem;
-        letter-spacing: 1px;
-        padding: 5px 12px;
+        font-size: 0.68rem;
+        letter-spacing: 0.5px;
+        padding: 4px 10px;
         margin-bottom: 8px;
         line-height: 1.35;
+        white-space: normal !important;
+        max-width: 100%;
+        display: inline-block;
       }
 
       .boot-title {
-        font-size: clamp(1.45rem, 6.5vw, 2rem);
+        font-size: clamp(1.35rem, 6.2vw, 1.85rem);
         margin-bottom: 4px;
+        line-height: 1.15;
       }
 
       .boot-dates {
-        font-size: 1.15rem;
-        letter-spacing: 3px;
+        font-size: 1.1rem;
+        letter-spacing: 2px;
         margin-bottom: 10px;
       }
 
       .boot-terminal {
-        padding: 10px 12px;
-        font-size: 0.72rem;
-        min-height: 68px;
-        max-height: 108px;
+        padding: 8px 10px;
+        font-size: 0.7rem;
+        min-height: 64px;
+        max-height: 98px;
         overflow-y: auto;
-        margin-bottom: 12px;
+        margin-bottom: 10px;
         line-height: 1.35;
       }
 
       .boot-progress-wrap {
-        margin-bottom: 14px;
-        height: 6px;
+        margin-bottom: 12px;
+        height: 5px;
       }
 
       .btn-start-event {
         width: 100%;
-        padding: 14px 20px;
-        font-size: 0.96rem;
+        padding: 13px 18px;
+        font-size: 0.92rem;
         letter-spacing: 1.5px;
       }
 
-      /* Top HUD gọn gàng trên điện thoại */
+      /* Top HUD cực kỳ tinh gọn, chống tràn 100% */
       .top-hud {
-        padding: 8px 12px;
-        gap: 8px;
+        padding: 6px 10px;
+        gap: 6px;
+      }
+
+      .hud-brand {
+        gap: 6px;
       }
 
       .hud-logos img {
-        width: 32px;
-        height: 32px;
-      }
-
-      .hud-brand-title {
-        font-size: 0.82rem;
-      }
-
-      .hud-brand-sub,
-      .btn-fullscreen {
-        display: none;
-      }
-
-      .music-hud {
-        padding: 4px 10px 4px 6px;
-        gap: 8px;
-      }
-
-      .music-disc {
         width: 28px;
         height: 28px;
       }
 
+      .hud-brand-title {
+        font-size: 0.76rem;
+        max-width: 100px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .hud-brand-sub,
+      .btn-fullscreen {
+        display: none !important;
+      }
+
+      .music-hud {
+        padding: 3px 8px 3px 5px;
+        gap: 6px;
+        border-radius: 999px;
+      }
+
+      .music-disc {
+        width: 26px;
+        height: 26px;
+      }
+
       .music-info {
-        min-width: 105px;
-        max-width: 125px;
+        min-width: 0 !important;
+        max-width: 95px !important;
       }
 
       .music-label {
-        font-size: 0.56rem;
+        font-size: 0.52rem;
+        letter-spacing: 0.5px;
       }
 
       .music-track-name {
-        font-size: 0.68rem;
+        font-size: 0.64rem;
+        max-width: 95px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .music-progress-mini {
+        height: 2px;
+        margin-top: 2px;
+      }
+
+      /* Ẩn EQ bars trên mobile để đảm bảo vừa khít 100% màn hình */
+      .eq-bars {
+        display: none !important;
       }
 
       /* Main Sections trên điện thoại */
       main {
-        padding-top: 58px;
+        padding-top: 54px;
+        width: 100% !important;
+        max-width: 100% !important;
+        overflow: hidden;
       }
 
       section {
-        padding: 42px 14px;
+        padding: 36px 12px;
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box;
+        overflow: hidden;
       }
 
       .section-header {
-        margin-bottom: 28px;
+        margin-bottom: 22px;
       }
 
       .section-kicker {
-        white-space: normal;
-        font-size: 0.76rem;
-        padding: 5px 12px;
-        line-height: 1.4;
+        white-space: normal !important;
+        word-break: break-word;
+        font-size: 0.72rem;
+        padding: 5px 10px;
+        line-height: 1.35;
+        max-width: 100%;
+        display: inline-flex;
+        text-align: center;
+        justify-content: center;
       }
 
       .section-title {
-        font-size: clamp(1.45rem, 6.2vw, 2rem);
+        font-size: clamp(1.35rem, 5.8vw, 1.85rem);
+        line-height: 1.25;
+        word-break: break-word;
       }
 
       .section-desc {
-        font-size: 0.94rem;
+        font-size: 0.9rem;
+        line-height: 1.6;
       }
 
       /* Hero Section trên điện thoại */
       .hero-section {
-        gap: 28px;
-        padding-top: 20px;
-        padding-bottom: 36px;
+        gap: 22px;
+        padding-top: 14px;
+        padding-bottom: 30px;
         min-height: auto;
       }
 
       .hero-school-pill {
-        padding: 6px 12px;
-        gap: 8px;
+        padding: 5px 10px;
+        gap: 6px;
         width: 100%;
+        max-width: 100%;
         justify-content: center;
       }
 
+      .hero-school-pill img {
+        width: 22px;
+        height: 22px;
+      }
+
       .hero-school-pill span {
-        white-space: normal;
-        font-size: 0.74rem;
+        white-space: normal !important;
+        font-size: 0.68rem;
+        line-height: 1.35;
         text-align: center;
       }
 
       .hero-headline {
-        font-size: clamp(1.9rem, 8.5vw, 2.6rem);
+        font-size: clamp(1.75rem, 7.8vw, 2.35rem);
+        text-align: center;
+        line-height: 1.15;
+        word-break: break-word;
+      }
+
+      /* Chống tràn Date Banner */
+      .hero-date-banner {
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box;
+        justify-content: space-around;
+        padding: 8px 6px;
+        gap: 4px;
+      }
+
+      .date-chip {
+        max-width: 44%;
+        align-items: center;
         text-align: center;
       }
 
-      .hero-date-banner {
-        width: 100%;
-        justify-content: center;
-        padding: 10px 14px;
+      .date-chip strong {
+        font-size: 1.25rem;
+      }
+
+      .date-chip small {
+        white-space: normal !important;
+        font-size: 0.62rem;
+        letter-spacing: 0.3px;
+        line-height: 1.2;
+        text-align: center;
+        display: block;
+      }
+
+      .date-cross {
+        font-size: 1.15rem;
+        flex-shrink: 0;
       }
 
       .hero-lead {
-        font-size: 0.95rem;
+        font-size: 0.92rem;
         text-align: center;
+        line-height: 1.65;
+        margin-bottom: 20px;
       }
 
       .hero-actions {
         flex-direction: column;
-        gap: 12px;
+        width: 100%;
+        gap: 10px;
       }
 
       .btn-cyber {
-        width: 100%;
+        width: 100% !important;
         justify-content: center;
-        white-space: normal;
+        white-space: normal !important;
         text-align: center;
-        font-size: 0.88rem;
-        padding: 13px 16px;
+        font-size: 0.85rem;
+        padding: 12px 14px;
+        box-sizing: border-box;
       }
 
-      /* Hero Visual chuyển thành lưới 2x2 cân đối trên điện thoại */
+      /* Hero Visual 4 ô ảnh gọn gàng */
       .hero-visual {
         grid-template-columns: 1fr 1fr;
-        grid-template-rows: 155px 155px;
-        gap: 10px;
+        grid-template-rows: 135px 135px;
+        gap: 8px;
+        width: 100%;
+        max-width: 100%;
       }
 
       .pic-main,
@@ -2144,64 +2353,162 @@
         grid-row: auto;
       }
 
-      .holo-pic-tag {
-        font-size: 0.68rem;
-        padding: 4px 8px;
-        bottom: 6px;
-        left: 6px;
-        right: 6px;
+      .holo-pic {
+        border-radius: 12px;
       }
 
-      /* Men's Day & Character Selection trên điện thoại */
+      .holo-pic-tag {
+        font-size: 0.6rem;
+        padding: 3px 6px;
+        bottom: 5px;
+        left: 5px;
+        right: 5px;
+        border-radius: 6px;
+        white-space: normal !important;
+        line-height: 1.2;
+        gap: 3px;
+      }
+
+      .holo-pic-tag span:first-child {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        max-width: 75%;
+      }
+
+      /* Men's Day & Character Selection */
       .mens-banner-card,
       .char-roster-panel,
       .char-detail-card,
       .digital-letter-wrap,
       .teacher-portrait-card,
       .music-stage-card {
-        padding: 18px 14px;
-        border-radius: 20px;
+        padding: 16px 12px;
+        border-radius: 18px;
+        box-sizing: border-box;
+      }
+
+      .mens-banner-card {
+        gap: 16px;
+        margin-bottom: 28px;
       }
 
       .mens-banner-img {
-        height: 220px;
+        height: 190px;
+        border-radius: 14px;
+      }
+
+      .mens-wishes-content h3 {
+        font-size: 1.3rem;
+        line-height: 1.3;
+        margin-bottom: 10px;
+      }
+
+      .mens-wishes-content p {
+        font-size: 0.9rem;
+        line-height: 1.6;
+        margin-bottom: 12px;
+      }
+
+      .mens-quote-box {
+        font-size: 0.86rem;
+        padding: 10px 12px;
+        line-height: 1.55;
+        margin-bottom: 14px;
       }
 
       .stat-pill {
         width: 100%;
         text-align: center;
-        white-space: normal;
-        font-size: 0.84rem;
+        white-space: normal !important;
+        font-size: 0.82rem;
+        padding: 6px 10px;
+      }
+
+      .char-selector-layout {
+        gap: 18px;
+        margin-bottom: 32px;
+      }
+
+      .panel-subtitle {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+      }
+
+      .panel-hint {
+        font-size: 0.82rem;
+        margin-bottom: 12px;
       }
 
       .char-grid {
         grid-template-columns: repeat(2, 1fr);
-        gap: 10px;
+        gap: 8px;
       }
 
-      .char-slot-name,
-      .char-slot-class,
-      .char-meta h4,
-      .char-title-badge,
-      .vote-title,
-      .teacher-caption h3,
-      .gallery-overlay h4,
-      .wish-holo-card strong {
-        white-space: normal;
+      .char-slot {
+        padding: 10px 6px 8px;
+        border-radius: 12px;
+      }
+
+      .char-slot-rank {
+        font-size: 0.55rem;
+        top: 5px;
+        right: 5px;
+        padding: 1px 4px;
+        border-radius: 4px;
+      }
+
+      .char-slot-icon {
+        font-size: 1.6rem;
+        margin-bottom: 3px;
+      }
+
+      .char-slot-name {
+        font-size: 0.84rem;
+        white-space: normal !important;
+        line-height: 1.25;
+        word-break: break-word;
+        margin-bottom: 2px;
+      }
+
+      .char-slot-class {
+        font-size: 0.68rem;
+        white-space: normal !important;
+        line-height: 1.2;
+        word-break: break-word;
       }
 
       .char-detail-header {
-        gap: 12px;
+        gap: 10px;
+        margin-bottom: 12px;
       }
 
       .char-avatar-big {
-        width: 64px;
-        height: 64px;
-        font-size: 2rem;
+        width: 56px;
+        height: 56px;
+        font-size: 1.8rem;
+        border-radius: 14px;
       }
 
       .char-meta h4 {
-        font-size: 1.2rem;
+        font-size: 1.15rem;
+        white-space: normal !important;
+        line-height: 1.25;
+      }
+
+      .char-title-badge {
+        font-size: 0.74rem;
+        padding: 3px 8px;
+        white-space: normal !important;
+        display: inline-block;
+      }
+
+      .char-bio {
+        font-size: 0.88rem;
+        line-height: 1.55;
+        padding: 10px 12px;
+        margin-bottom: 12px;
       }
 
       .char-stats-list,
@@ -2209,77 +2516,317 @@
       .holo-gallery-grid,
       .wishes-cards-row {
         grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .stat-row-top {
+        font-size: 0.78rem;
+      }
+
+      .char-ult-box {
+        padding: 10px 12px;
+        font-size: 0.82rem;
+        line-height: 1.45;
+      }
+
+      /* Voting Section */
+      .vote-card {
+        padding: 16px 12px;
+        border-radius: 18px;
+      }
+
+      .vote-title {
+        font-size: 1.05rem;
+        white-space: normal !important;
+        overflow: visible;
+        text-overflow: unset;
+        line-height: 1.35;
+      }
+
+      .vote-desc {
+        font-size: 0.86rem;
+        line-height: 1.5;
+        margin-bottom: 12px;
+      }
+
+      .vote-footer {
+        flex-wrap: wrap;
+        gap: 8px;
+        justify-content: space-between;
+      }
+
+      .vote-count {
+        font-size: 0.95rem;
+      }
+
+      .btn-vote {
+        padding: 8px 14px;
+        font-size: 0.82rem;
       }
 
       .rtdb-status-bar {
-        font-size: 0.72rem;
-        padding: 6px 12px;
+        font-size: 0.7rem;
+        padding: 6px 10px;
+        line-height: 1.35;
+        white-space: normal !important;
         text-align: center;
+        max-width: 100%;
       }
 
-      /* Teacher Portrait trên điện thoại */
+      /* SỬA LỖI ĐÈ NHAU CỦA SSR BADGE VÀ PHOTO SWITCH TABS */
+      .teacher-portrait-card {
+        position: relative;
+        padding: 14px 12px;
+      }
+
       .ssr-badge {
-        top: 24px;
-        left: 22px;
-        font-size: 0.68rem;
-        padding: 4px 10px;
+        top: 10px !important;
+        left: 10px !important;
+        font-size: 0.64rem;
+        padding: 3px 8px;
+        letter-spacing: 1px;
+        z-index: 5;
       }
 
       .photo-switch-tabs {
-        top: 22px;
-        right: 22px;
+        top: auto !important;
+        bottom: 10px !important;
+        right: 10px !important;
+        z-index: 5;
+        padding: 3px;
+        gap: 4px;
+        background: rgba(5, 8, 24, 0.92);
       }
 
       .photo-tab-btn {
-        font-size: 0.68rem;
+        font-size: 0.65rem;
         padding: 4px 8px;
       }
 
       .teacher-portrait-frame {
-        height: 340px;
+        height: 310px;
+        border-radius: 16px;
       }
 
+      .teacher-caption h3 {
+        font-size: 1.25rem;
+        white-space: normal !important;
+      }
+
+      .teacher-caption p {
+        font-size: 0.88rem;
+      }
+
+      .teacher-heart-row {
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .btn-cheer-teacher {
+        font-size: 0.86rem;
+        padding: 9px 18px;
+      }
+
+      /* Digital Envelope */
       .cyber-envelope {
-        padding: 18px 14px;
+        padding: 16px 12px;
+        border-radius: 16px;
+      }
+
+      .seal-circle {
+        width: 62px;
+        height: 62px;
+        font-size: 1.8rem;
+        margin-bottom: 12px;
+      }
+
+      .envelope-seal h3 {
+        font-size: 1.15rem;
+      }
+
+      .envelope-seal p {
+        font-size: 0.85rem;
+      }
+
+      .letter-paper h4 {
+        font-size: 1.15rem;
+        margin-bottom: 10px;
+        line-height: 1.35;
+      }
+
+      .letter-paper p {
+        font-size: 0.88rem;
+        line-height: 1.65;
+        margin-bottom: 10px;
+      }
+
+      .letter-sign {
+        font-size: 0.95rem;
+        margin-top: 10px;
       }
 
       .easter-egg-panel {
-        padding: 16px;
+        flex-direction: column;
+        align-items: stretch;
         text-align: center;
-        justify-content: center;
+        gap: 12px;
+        padding: 14px 12px;
       }
 
       .btn-weeb-egg {
         width: 100%;
+        white-space: normal !important;
+        padding: 12px 14px;
+        font-size: 0.82rem;
+      }
+
+      .weeb-toast {
+        padding: 14px 12px;
+        border-radius: 14px;
+      }
+
+      .weeb-toast-title {
+        font-size: 0.95rem;
+        line-height: 1.35;
+      }
+
+      .weeb-toast p {
+        font-size: 0.85rem;
+        line-height: 1.55;
+      }
+
+      /* Holo Gallery & Wishes */
+      .gallery-card {
+        height: 230px;
+        border-radius: 18px;
+      }
+
+      .gallery-overlay {
+        padding: 14px;
+      }
+
+      .gallery-overlay h4 {
+        font-size: 1rem;
+        white-space: normal !important;
+      }
+
+      .wish-holo-card {
+        padding: 14px 12px;
+        border-radius: 14px;
+      }
+
+      .wish-holo-card strong {
+        font-size: 0.9rem;
+        white-space: normal !important;
+        word-break: break-word;
+      }
+
+      .wish-holo-card p {
+        font-size: 0.88rem;
+        line-height: 1.55;
+      }
+
+      /* Music Stage */
+      .stage-track-title {
+        font-size: clamp(1.2rem, 5vw, 1.7rem);
+        line-height: 1.25;
+      }
+
+      .stage-track-sub {
+        font-size: 0.78rem;
+        letter-spacing: 1px;
+        margin-bottom: 12px;
+      }
+
+      .stage-spectrum-canvas {
+        height: 75px;
+        padding: 4px;
+        margin-bottom: 10px;
+      }
+
+      .stage-time-row {
+        font-size: 0.76rem;
       }
 
       /* Finale trên điện thoại */
       .finale-stage {
-        min-height: 82vh;
-        padding: 40px 14px;
+        min-height: 80vh;
+        padding: 36px 12px 86px;
       }
 
       .finale-msg-box {
-        min-height: 150px;
+        min-height: 130px;
+        margin-bottom: 20px;
       }
 
       .finale-banner-line {
-        white-space: normal;
-        font-size: clamp(1.3rem, 6vw, 2rem);
-        line-height: 1.25;
+        white-space: normal !important;
+        font-size: clamp(1.1rem, 5.2vw, 1.7rem);
+        line-height: 1.28;
+        letter-spacing: 1px;
+        word-break: break-word;
       }
 
       .line-love {
-        white-space: normal;
-        font-size: 0.82rem;
-        letter-spacing: 1.5px;
-        padding: 8px 16px;
+        white-space: normal !important;
+        font-size: 0.76rem;
+        letter-spacing: 1px;
+        padding: 7px 14px;
+        line-height: 1.35;
       }
 
-      .btn-launch-fireworks {
-        width: 100%;
-        padding: 15px 20px;
-        font-size: 0.95rem;
+      .btn-launch-fireworks,
+      #btnFinaleFullscreen {
+        width: 100% !important;
+        max-width: 320px;
+        box-sizing: border-box;
+        padding: 13px 16px;
+        font-size: 0.88rem;
+        display: inline-flex;
+        justify-content: center;
+        text-align: center;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .top-hud {
+        padding: 5px 8px;
+        gap: 4px;
+      }
+      .hud-logos img {
+        width: 24px;
+        height: 24px;
+      }
+      .hud-brand-title {
+        font-size: 0.7rem;
+        max-width: 80px;
+      }
+      .music-hud {
+        padding: 2px 6px 2px 3px;
+        gap: 4px;
+      }
+      .music-disc {
+        width: 24px;
+        height: 24px;
+      }
+      .music-info {
+        max-width: 78px;
+      }
+      .music-track-name {
+        font-size: 0.6rem;
+      }
+      .hero-headline {
+        font-size: 1.65rem;
+      }
+      .btn-cyber {
+        font-size: 0.8rem;
+        padding: 10px 10px;
+      }
+      .char-grid {
+        gap: 6px;
+      }
+      .char-slot {
+        padding: 8px 4px 6px;
       }
     }
   </style>
@@ -2644,14 +3191,14 @@
           </div>
         </div>
         <div class="gallery-card">
-          <img src="boy.jpeg" alt="Hội nam sinh 10L" />
+          <img src="lop1.jpg" alt="Hội nam sinh 10L" />
           <div class="gallery-overlay">
             <span>19.11 • INTERNATIONAL MEN'S DAY</span>
             <h4>Bản Lĩnh & Tình Bạn Nam Sinh 10L</h4>
           </div>
         </div>
         <div class="gallery-card">
-          <img src="boy&girl.jpeg" alt="Tuổi trẻ 10 Lý K36" />
+          <img src="lop2.jpg" alt="Tuổi trẻ 10 Lý K36" />
           <div class="gallery-overlay">
             <span>10 LÝ K36 • YOUTH SPIRIT</span>
             <h4>Thanh Xuân Dưới Pháo Hoa Rực Rỡ</h4>
@@ -2767,6 +3314,35 @@
       <strong>DOUBLE CELEBRATION 2026 (19.11 × 20.11)</strong> • Tập thể lớp <strong>10 Lý K36</strong> kính chúc <strong>Thầy Phiêu</strong> & các bạn nam 10L — Trường THPT Chuyên Bến Tre
     </p>
   </footer>
+
+  <!-- Mobile Bottom Quick Navigation Bar -->
+  <nav class="mobile-bottom-nav" id="mobileBottomNav" aria-label="Điều hướng nhanh trên điện thoại">
+    <a href="#opening" class="mob-nav-item active" data-target="opening">
+      <span class="mob-nav-icon">🚀</span>
+      <span class="mob-nav-label">Mở đầu</span>
+    </a>
+    <a href="#mens-day" class="mob-nav-item" data-target="mens-day">
+      <span class="mob-nav-icon">⚡</span>
+      <span class="mob-nav-label">19.11</span>
+    </a>
+    <a href="#teachers-day" class="mob-nav-item" data-target="teachers-day">
+      <span class="mob-nav-icon">🌸</span>
+      <span class="mob-nav-label">Thầy Phiêu</span>
+    </a>
+    <a href="#holo-gallery" class="mob-nav-item" data-target="holo-gallery">
+      <span class="mob-nav-icon">🖼️</span>
+      <span class="mob-nav-label">Gallery</span>
+    </a>
+    <a href="#finale" class="mob-nav-item" data-target="finale">
+      <span class="mob-nav-icon">🎆</span>
+      <span class="mob-nav-label">Pháo hoa</span>
+    </a>
+  </nav>
+
+  <button class="btn-back-to-top" id="btnBackToTop" title="Cuộn lên đầu trang" aria-label="Lên đầu trang">
+    ↑
+  </button>
+
 
   <!-- ====================================================
        JAVASCRIPT: AUDIO, FIREBASE RTDB VOTING & EFFECTS
@@ -3639,6 +4215,65 @@
         btnFinaleFullscreen.textContent = "⛶ FULL MÀN HÌNH PHÁO HOA";
       }
     });
+  
+    // Bổ sung: Bật / Tắt nhạc trực tiếp khi chạm vào musicHudPill
+    const musicHudPill = document.getElementById("musicHudPill");
+    if (musicHudPill) {
+      musicHudPill.addEventListener("click", () => {
+        if (bgMusic.paused) {
+          bgMusic.play().then(() => {
+            hudAudioStateText.textContent = "PLAYING • LOOP";
+            musicHudPill.classList.remove("paused");
+          }).catch(() => {});
+        } else {
+          bgMusic.pause();
+          hudAudioStateText.textContent = "PAUSED";
+          musicHudPill.classList.add("paused");
+        }
+      });
+    }
+
+    // Bổ sung: Điều hướng cuộn mượt và highlight Mobile Bottom Nav + Nút Back To Top
+    const btnBackToTop = document.getElementById("btnBackToTop");
+    const mobNavItems = document.querySelectorAll(".mob-nav-item");
+    const trackedSections = document.querySelectorAll("main section[id]");
+
+    window.addEventListener("scroll", () => {
+      const scrollY = window.scrollY || window.pageYOffset;
+      if (btnBackToTop) {
+        if (scrollY > 350) {
+          btnBackToTop.classList.add("show");
+        } else {
+          btnBackToTop.classList.remove("show");
+        }
+      }
+
+      let currentSecId = "";
+      trackedSections.forEach((sec) => {
+        const top = sec.offsetTop - 140;
+        const h = sec.offsetHeight;
+        if (scrollY >= top && scrollY < top + h) {
+          currentSecId = sec.getAttribute("id");
+        }
+      });
+
+      if (currentSecId) {
+        mobNavItems.forEach((item) => {
+          if (item.getAttribute("data-target") === currentSecId) {
+            item.classList.add("active");
+          } else {
+            item.classList.remove("active");
+          }
+        });
+      }
+    }, { passive: true });
+
+    if (btnBackToTop) {
+      btnBackToTop.addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    }
+
   </script>
 </body>
 </html>
