@@ -1781,9 +1781,7 @@
       position: relative;
       min-height: 92vh;
       width: 100%;
-      background:
-        radial-gradient(circle at 50% 30%, rgba(18, 22, 68, 0.55), rgba(3, 4, 14, 0.92)),
-        url('anime2.jpeg') center/cover no-repeat;
+      background: #020208;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -1792,6 +1790,13 @@
       padding: 60px 24px;
       overflow: hidden;
       border-top: 2px solid rgba(0, 242, 254, 0.4);
+      transition: background 0.9s ease;
+    }
+
+    .finale-stage.launched {
+      background:
+        radial-gradient(circle at 50% 30%, rgba(18, 22, 68, 0.55), rgba(3, 4, 14, 0.92)),
+        url('anime2.jpeg') center/cover no-repeat;
     }
 
     #fireworksCanvas {
@@ -1937,23 +1942,344 @@
     }
 
     @media (max-width: 640px) {
-      section {
-        padding: 52px 16px;
+      /* Fix Boot Overlay trên màn hình điện thoại (Zalo / Safari / Chrome Mobile) */
+      #bootOverlay {
+        padding: 12px;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
       }
 
+      .boot-frame {
+        padding: 18px 14px;
+        border-radius: 20px;
+        max-height: calc(100dvh - 24px);
+        overflow-y: auto;
+      }
+
+      .boot-logos {
+        gap: 14px;
+        margin-bottom: 10px;
+      }
+
+      .boot-logo-wrap {
+        width: 54px;
+        height: 54px;
+      }
+
+      .boot-badge {
+        font-size: 0.72rem;
+        letter-spacing: 1px;
+        padding: 5px 12px;
+        margin-bottom: 8px;
+        line-height: 1.35;
+      }
+
+      .boot-title {
+        font-size: clamp(1.45rem, 6.5vw, 2rem);
+        margin-bottom: 4px;
+      }
+
+      .boot-dates {
+        font-size: 1.15rem;
+        letter-spacing: 3px;
+        margin-bottom: 10px;
+      }
+
+      .boot-terminal {
+        padding: 10px 12px;
+        font-size: 0.72rem;
+        min-height: 68px;
+        max-height: 108px;
+        overflow-y: auto;
+        margin-bottom: 12px;
+        line-height: 1.35;
+      }
+
+      .boot-progress-wrap {
+        margin-bottom: 14px;
+        height: 6px;
+      }
+
+      .btn-start-event {
+        width: 100%;
+        padding: 14px 20px;
+        font-size: 0.96rem;
+        letter-spacing: 1.5px;
+      }
+
+      /* Top HUD gọn gàng trên điện thoại */
+      .top-hud {
+        padding: 8px 12px;
+        gap: 8px;
+      }
+
+      .hud-logos img {
+        width: 32px;
+        height: 32px;
+      }
+
+      .hud-brand-title {
+        font-size: 0.82rem;
+      }
+
+      .hud-brand-sub,
+      .btn-fullscreen {
+        display: none;
+      }
+
+      .music-hud {
+        padding: 4px 10px 4px 6px;
+        gap: 8px;
+      }
+
+      .music-disc {
+        width: 28px;
+        height: 28px;
+      }
+
+      .music-info {
+        min-width: 105px;
+        max-width: 125px;
+      }
+
+      .music-label {
+        font-size: 0.56rem;
+      }
+
+      .music-track-name {
+        font-size: 0.68rem;
+      }
+
+      /* Main Sections trên điện thoại */
+      main {
+        padding-top: 58px;
+      }
+
+      section {
+        padding: 42px 14px;
+      }
+
+      .section-header {
+        margin-bottom: 28px;
+      }
+
+      .section-kicker {
+        white-space: normal;
+        font-size: 0.76rem;
+        padding: 5px 12px;
+        line-height: 1.4;
+      }
+
+      .section-title {
+        font-size: clamp(1.45rem, 6.2vw, 2rem);
+      }
+
+      .section-desc {
+        font-size: 0.94rem;
+      }
+
+      /* Hero Section trên điện thoại */
+      .hero-section {
+        gap: 28px;
+        padding-top: 20px;
+        padding-bottom: 36px;
+        min-height: auto;
+      }
+
+      .hero-school-pill {
+        padding: 6px 12px;
+        gap: 8px;
+        width: 100%;
+        justify-content: center;
+      }
+
+      .hero-school-pill span {
+        white-space: normal;
+        font-size: 0.74rem;
+        text-align: center;
+      }
+
+      .hero-headline {
+        font-size: clamp(1.9rem, 8.5vw, 2.6rem);
+        text-align: center;
+      }
+
+      .hero-date-banner {
+        width: 100%;
+        justify-content: center;
+        padding: 10px 14px;
+      }
+
+      .hero-lead {
+        font-size: 0.95rem;
+        text-align: center;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .btn-cyber {
+        width: 100%;
+        justify-content: center;
+        white-space: normal;
+        text-align: center;
+        font-size: 0.88rem;
+        padding: 13px 16px;
+      }
+
+      /* Hero Visual chuyển thành lưới 2x2 cân đối trên điện thoại */
+      .hero-visual {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 155px 155px;
+        gap: 10px;
+      }
+
+      .pic-main,
+      .pic-sub1,
+      .pic-sub2,
+      .pic-sub3 {
+        grid-column: auto;
+        grid-row: auto;
+      }
+
+      .holo-pic-tag {
+        font-size: 0.68rem;
+        padding: 4px 8px;
+        bottom: 6px;
+        left: 6px;
+        right: 6px;
+      }
+
+      /* Men's Day & Character Selection trên điện thoại */
+      .mens-banner-card,
+      .char-roster-panel,
+      .char-detail-card,
+      .digital-letter-wrap,
+      .teacher-portrait-card,
+      .music-stage-card {
+        padding: 18px 14px;
+        border-radius: 20px;
+      }
+
+      .mens-banner-img {
+        height: 220px;
+      }
+
+      .stat-pill {
+        width: 100%;
+        text-align: center;
+        white-space: normal;
+        font-size: 0.84rem;
+      }
+
+      .char-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+
+      .char-slot-name,
+      .char-slot-class,
+      .char-meta h4,
+      .char-title-badge,
+      .vote-title,
+      .teacher-caption h3,
+      .gallery-overlay h4,
+      .wish-holo-card strong {
+        white-space: normal;
+      }
+
+      .char-detail-header {
+        gap: 12px;
+      }
+
+      .char-avatar-big {
+        width: 64px;
+        height: 64px;
+        font-size: 2rem;
+      }
+
+      .char-meta h4 {
+        font-size: 1.2rem;
+      }
+
+      .char-stats-list,
       .voting-grid,
       .holo-gallery-grid,
-      .wishes-cards-row,
-      .char-grid,
-      .char-stats-list {
+      .wishes-cards-row {
         grid-template-columns: 1fr;
       }
 
-      .finale-banner-line,
-      .line-love,
-      .section-kicker,
-      .hero-school-pill span {
+      .rtdb-status-bar {
+        font-size: 0.72rem;
+        padding: 6px 12px;
+        text-align: center;
+      }
+
+      /* Teacher Portrait trên điện thoại */
+      .ssr-badge {
+        top: 24px;
+        left: 22px;
+        font-size: 0.68rem;
+        padding: 4px 10px;
+      }
+
+      .photo-switch-tabs {
+        top: 22px;
+        right: 22px;
+      }
+
+      .photo-tab-btn {
+        font-size: 0.68rem;
+        padding: 4px 8px;
+      }
+
+      .teacher-portrait-frame {
+        height: 340px;
+      }
+
+      .cyber-envelope {
+        padding: 18px 14px;
+      }
+
+      .easter-egg-panel {
+        padding: 16px;
+        text-align: center;
+        justify-content: center;
+      }
+
+      .btn-weeb-egg {
+        width: 100%;
+      }
+
+      /* Finale trên điện thoại */
+      .finale-stage {
+        min-height: 82vh;
+        padding: 40px 14px;
+      }
+
+      .finale-msg-box {
+        min-height: 150px;
+      }
+
+      .finale-banner-line {
         white-space: normal;
+        font-size: clamp(1.3rem, 6vw, 2rem);
+        line-height: 1.25;
+      }
+
+      .line-love {
+        white-space: normal;
+        font-size: 0.82rem;
+        letter-spacing: 1.5px;
+        padding: 8px 16px;
+      }
+
+      .btn-launch-fireworks {
+        width: 100%;
+        padding: 15px 20px;
+        font-size: 0.95rem;
       }
     }
   </style>
